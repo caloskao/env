@@ -11,7 +11,7 @@
 ## 2. SSH key（每台機器各自一把）
 
 ```sh
-ssh-keygen -t ed25519 -C "calos@$(hostname)"
+ssh-keygen -t ed25519 -C "$USER@$(hostname)"
 cat ~/.ssh/id_ed25519.pub
 ```
 

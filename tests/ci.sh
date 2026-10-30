@@ -23,6 +23,10 @@ mkdir -p ~/.local/share
 cp -r "$REPO" ~/.local/share/chezmoi
 mkdir -p ~/.config/chezmoi
 cat > ~/.config/chezmoi/chezmoi.toml <<'TOML'
+[data.git]
+    name = "CI Tester"
+    email = "tester@example.com"
+
 [data.modules]
     node = true
     python = true

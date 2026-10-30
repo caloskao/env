@@ -1,0 +1,14 @@
+{{- /* name/email 在 chezmoi init 時詢問；留空就不寫 [user]，讓 git 在 commit 時要求設定 */ -}}
+{{- $name  := dig "git" "name" "" . -}}
+{{- $email := dig "git" "email" "" . -}}
+{{- if and $name $email -}}
+[user]
+	name = {{ $name }}
+	email = {{ $email }}
+{{ end -}}
+[core]
+	editor = vim
+
+# Machine-specific overrides (not managed by chezmoi); keep last so they win.
+[include]
+	path = ~/.gitconfig.local

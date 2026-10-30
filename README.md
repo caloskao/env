@@ -12,7 +12,7 @@
 sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin init --apply caloskao/env
 ```
 
-安裝時會逐一詢問要啟用哪些模組。全部完成後會印出[手動步驟清單](docs/post-install.md)，包括 SSH key、CLI 登入、機密設定檔等。
+安裝時會詢問 git 的 `user.name` / `user.email`，再逐一詢問要啟用哪些模組。全部完成後會印出[手動步驟清單](docs/post-install.md)，包括 SSH key、CLI 登入、機密設定檔等。
 
 ## 模組
 
@@ -30,7 +30,7 @@ sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin init --apply caloskao/en
 | gui | chromium、xvfb、CJK 字型 | |
 | hugo | hugo + zsh completion | |
 
-要改模組選擇，執行 `chezmoi init --prompt && chezmoi apply`。
+要改模組選擇或 git 身分，執行 `chezmoi init --prompt && chezmoi apply`。
 
 ## 日常使用
 

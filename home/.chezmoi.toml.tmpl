@@ -14,9 +14,16 @@
 {{- $gui     := promptBoolOnce . "modules.gui"     "Enable module gui (chromium + xvfb + CJK fonts)" false -}}
 {{- $hugo    := promptBoolOnce . "modules.hugo"    "Enable module hugo" false -}}
 {{- $wsl     := (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
+{{- /* git 身分：留空就不寫進 ~/.gitconfig */ -}}
+{{- $gitName  := promptStringOnce . "git.name"  "Git user.name (leave empty to skip)" "" -}}
+{{- $gitEmail := promptStringOnce . "git.email" "Git user.email (leave empty to skip)" "" -}}
 
 [data]
     wsl = {{ $wsl }}
+
+[data.git]
+    name = {{ $gitName | quote }}
+    email = {{ $gitEmail | quote }}
 
 [data.modules]
     node = {{ $node }}
