@@ -5,6 +5,8 @@ Include config.d/*
 
 Host *
     IdentityFile ~/.ssh/id_ed25519
+    # 第一次使用 key 時（輸入 passphrase 後）自動加入 ssh-agent
+    AddKeysToAgent yes
     # 每 5 分鐘送一次 keep-alive，連續 2 次失敗就斷線
     ServerAliveInterval 300
     ServerAliveCountMax 2
