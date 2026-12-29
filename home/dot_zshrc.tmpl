@@ -45,6 +45,10 @@ plugins+=(gh)
 plugins+=(hugo)
 {{- end }}
 
+# Defer key unlock to first ssh use (AddKeysToAgent): a passphrase prompt here
+# is hidden by p10k instant prompt and hangs shell startup.
+zstyle :omz:plugins:ssh-agent lazy yes
+
 source "$ZSH/oh-my-zsh.sh"
 
 # ----- History / completion -----
