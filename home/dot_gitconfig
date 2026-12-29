@@ -3,3 +3,7 @@
 	email = 2961077+caloskao@users.noreply.github.com
 [core]
 	editor = vim
+
+# Machine-specific overrides (not managed by chezmoi); keep last so they win.
+[include]
+	path = ~/.gitconfig.local
